@@ -480,3 +480,31 @@ footer .legal a{color:#9A9A9A}
   .slots{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:480px){.cal-day small{display:none}.cal-day{min-height:44px;padding:10px 2px}}
+
+/* ===== mobilní opravy přetékání ===== */
+html,body{overflow-x:clip}
+.calc>*,.split>*,.voucher>*,.contact>*,.reviews>*,.programs>*,.cards3>*,.steps>*,.addons>*{min-width:0}
+.seg{display:flex;max-width:100%}
+.seg label{flex:1;min-width:0}
+.seg span{text-align:center;padding:10px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt{min-width:0}
+.opt .t{min-width:0;overflow-wrap:anywhere}
+.opt .p{flex:none}
+.voucher img{transform:none;max-width:100%}
+.ccard{min-width:0;overflow-wrap:anywhere}
+.ccard>div{min-width:0}
+.hours td:first-child{padding-right:8px}
+@media (max-width:480px){
+  .seg span{font-size:.86rem;padding:10px 6px}
+  .opt{padding:10px 12px;gap:10px}
+  .opt .t{font-size:.92rem}
+  .opt .p{font-size:.95rem}
+  .calc{padding:20px 14px}
+  .calc-sum{padding:20px 16px}
+  .btn-lg{padding:15px 20px;font-size:1rem}
+  .btn{white-space:normal;text-align:center}
+  .hero-cta .btn{flex:1 1 100%;justify-content:center}
+  .band{padding:26px 20px}
+  .band .acts .btn{flex:1 1 100%;justify-content:center}
+}
+@media (min-width:861px){.voucher img{transform:rotate(-2deg)}}
