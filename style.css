@@ -521,3 +521,15 @@ html,body{overflow-x:clip}
 .gal-nav .btn{width:42px;height:42px;padding:0;justify-content:center;font-size:1.3rem}
 @media (max-width:600px){.gallery figure{flex-basis:72%}}
 .hero-media img{object-position:center 60%}
+
+/* ===== mobilní menu – oprava ořezu a scrollování pozadí ===== */
+@media (max-width:980px){
+  .drawer{position:fixed;left:0;right:0;bottom:0;top:76px;height:auto;max-height:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 20px calc(32px + env(safe-area-inset-bottom));transform:translateX(100%);transition:transform .25s;background:#fff;z-index:49;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer a{padding:13px 8px;font-size:1.1rem}
+  .drawer a.small{padding:9px 8px 9px 22px;font-size:.95rem}
+  .drawer .drawer-cta{margin-top:auto;padding-top:22px}
+  .drawer .drawer-cta a{padding:14px 20px;font-size:1rem}
+  body.nav-open{position:fixed;top:0;left:0;right:0;overflow:hidden;width:100%}
+  body.nav-open .mbar,body.nav-open .demo-badge,body.nav-open .notice{display:none}
+}

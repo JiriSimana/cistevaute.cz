@@ -287,8 +287,22 @@
 
   /* ---------- NAV ---------- */
   const burger = document.getElementById('burger'), drawer = document.getElementById('drawer');
-  function closeNav() { document.body.classList.remove('nav-open'); drawer.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
-  burger.addEventListener('click', () => { const open = !drawer.classList.contains('open'); drawer.style.top = Math.round(document.querySelector('header.site').getBoundingClientRect().bottom) + 'px'; drawer.classList.toggle('open', open); document.body.classList.toggle('nav-open', open); burger.setAttribute('aria-expanded', String(open)); });
+  let navScrollY = 0;
+  function closeNav() {
+    if (!document.body.classList.contains('nav-open')) return;
+    document.body.classList.remove('nav-open');
+    drawer.classList.remove('open'); burger.setAttribute('aria-expanded', 'false');
+    window.scrollTo(0, navScrollY);
+  }
+  function openNav() {
+    navScrollY = window.scrollY;
+    document.body.classList.add('nav-open');
+    drawer.style.top = Math.round(document.querySelector('header.site').getBoundingClientRect().bottom) + 'px';
+    drawer.classList.add('open'); burger.setAttribute('aria-expanded', 'true');
+    drawer.scrollTop = 0;
+  }
+  burger.addEventListener('click', () => { document.body.classList.contains('nav-open') ? closeNav() : openNav(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 980) closeNav(); });
   drawer.addEventListener('click', e => { if (e.target.closest('a')) closeNav(); });
 
   /* ---------- NOTICE ---------- */
