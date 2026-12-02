@@ -533,3 +533,9 @@ html,body{overflow-x:clip}
   body.nav-open{position:fixed;top:0;left:0;right:0;overflow:hidden;width:100%}
   body.nav-open .mbar,body.nav-open .demo-badge,body.nav-open .notice{display:none}
 }
+
+/* ===== mobilní menu – výška podle nejmenšího viewportu (iOS lišta Safari) ===== */
+@media (max-width:980px){
+  .drawer{bottom:auto;height:calc(100vh - var(--drawer-top,76px));height:calc(100svh - var(--drawer-top,76px));padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+  .drawer .drawer-cta{padding-bottom:12px}
+}

@@ -297,7 +297,7 @@
   function openNav() {
     navScrollY = window.scrollY;
     document.body.classList.add('nav-open');
-    drawer.style.top = Math.round(document.querySelector('header.site').getBoundingClientRect().bottom) + 'px';
+    const dt = Math.round(document.querySelector('header.site').getBoundingClientRect().bottom); drawer.style.top = dt + 'px'; drawer.style.setProperty('--drawer-top', dt + 'px');
     drawer.classList.add('open'); burger.setAttribute('aria-expanded', 'true');
     drawer.scrollTop = 0;
   }
