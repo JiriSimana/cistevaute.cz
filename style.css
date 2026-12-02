@@ -508,3 +508,16 @@ html,body{overflow-x:clip}
   .band .acts .btn{flex:1 1 100%;justify-content:center}
 }
 @media (min-width:861px){.voucher img{transform:rotate(-2deg)}}
+
+/* ===== skutečné fotky: posuvník + galerie před/po ===== */
+.ba{aspect-ratio:3/2;max-height:620px}
+.ba .before{filter:none}
+@media (max-width:600px){.ba{aspect-ratio:4/5}}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.gallery figure{flex:0 0 260px;scroll-snap-align:start;margin:0;min-width:0}
+.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);border:1px solid var(--line)}
+.gallery figcaption{font-size:.88rem;font-weight:700;color:var(--ink);margin-top:8px}
+.gal-nav{display:flex;gap:8px;justify-content:flex-end}
+.gal-nav .btn{width:42px;height:42px;padding:0;justify-content:center;font-size:1.3rem}
+@media (max-width:600px){.gallery figure{flex-basis:72%}}
+.hero-media img{object-position:center 60%}

@@ -304,6 +304,14 @@
     r.addEventListener('input', () => set(r.value)); set(50);
   }
 
+  /* ---------- GALERIE ---------- */
+  const gal = document.getElementById('gallery');
+  if (gal) {
+    document.querySelectorAll('[data-gal]').forEach(b => b.addEventListener('click', () => gal.scrollBy({ left: Number(b.dataset.gal) * 280, behavior: 'smooth' })));
+    gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') gal.scrollBy({ left: 280, behavior: 'smooth' }); if (e.key === 'ArrowLeft') gal.scrollBy({ left: -280, behavior: 'smooth' }); });
+    gal.tabIndex = 0;
+  }
+
   /* ---------- RESERVIO FALLBACK ---------- */
   const rc = document.querySelector('.reservio-button-container');
   if (rc) {
