@@ -1,4 +1,4 @@
-/* Čistě v autě – návrh nového webu (SmartCase Agency) */
+/* Čistě v autě – návrh nového webu (Ascendio) */
 (function () {
   'use strict';
 

@@ -1,6 +1,6 @@
 # Čistě v autě – návrh nového webu
 
-Demo nového webu pro cistevaute.cz (SmartCase Agency). Statický web bez build kroku – HTML, CSS a JavaScript.
+Demo nového webu pro cistevaute.cz (Ascendio). Statický web bez build kroku – HTML, CSS a JavaScript.
 
 ## Struktura
 
