@@ -539,3 +539,8 @@ html,body{overflow-x:clip}
   .drawer{bottom:auto;height:calc(100vh - var(--drawer-top,76px));height:calc(100svh - var(--drawer-top,76px));padding-bottom:calc(56px + env(safe-area-inset-bottom))}
   .drawer .drawer-cta{padding-bottom:12px}
 }
+
+/* mapa */
+.gmap{border-radius:18px;overflow:hidden;background:var(--sky);min-height:300px}
+.gmap iframe{display:block;width:100%}
+#voucherino{min-height:200px}

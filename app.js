@@ -7,7 +7,7 @@
     {
       id: 'jednicka', name: 'Program Jednička', short: 'Jednička', tag: 'Pravidelná údržba',
       img: 'img/program-jednicka.jpg', time: 60,
-      price: { sedan: 957, suv: 997 },
+      price: { sedan: 957, suv: 1197 },
       desc: 'Základní čištění interiéru pro běžně znečištěná auta. Ideální jako pravidelná péče jednou za pár měsíců.',
       includes: [
         'Kompletní vysátí interiéru (koberce, sedačky) a zavazadlového prostoru',
@@ -22,15 +22,15 @@
     {
       id: 'dvojka', name: 'Program Dvojka', short: 'Dvojka', tag: 'Hloubkové čištění', featured: true,
       img: 'img/program-dvojka.jpg', time: 180,
-      price: { sedan: 2857, suv: 2977 },
+      price: { sedan: 2857, suv: 3177 },
       desc: 'Hloubkové čištění silně znečištěného interiéru. Doporučeno po delším provozu, se zvířaty, dětmi, před prodejem nebo po práci v náročném prostředí.',
       includes: [
         'Vše z programu Jednička',
         'Důkladné vysátí interiéru a zavazadlového prostoru',
         'Tepování – hloubkové čištění čalouněných sedaček',
         'Umytí a vyleštění vnitřní i vnější strany všech skel a obou zpětných zrcátek',
+        'Vyčištění plastů a kůže',
         'Vyčištění vnitřní strany všech dveří',
-        'Vyčištění stropnice',
         'Provonění profesionální vůní'
       ],
       forWho: 'Když má auto vypadat jako nové: před prodejem, po psovi nebo dětech, po zimě, nebo když si na skvrny na sedačkách už netroufáte sami.',
@@ -39,39 +39,39 @@
   ];
 
   const ADDONS = [
-    { id: 'tepovani', name: 'Tepování', img: 'img/tepovani.jpg', time: 60, price: { sedan: 957, suv: 997 },
+    { id: 'tepovani', name: 'Tepování', img: 'img/tepovani.jpg', time: 60, price: { sedan: 957, suv: 1197 },
       desc: 'Hloubkové čištění sedaček, koberečků a bezpečnostních pásů. Při silném znečištění nebo jako prevence.',
-      includes: ['Tepování všech čalouněných sedaček', 'Tepování koberečků a podlahy', 'Čištění bezpečnostních pásů', 'Odstranění skvrn a zapracovaných nečistot'],
+      includes: ['Tepování všech sedaček', 'Tepování koberečků a podlahy', 'Čištění bezpečnostních pásů', 'Odstranění skvrn a nečistot (jehličí, chlupy, bláto, pyl atd.)'],
       forWho: 'Skvrny od kávy, dětská sedačka po létě, chlupy od psa v čalounění.' },
-    { id: 'dvere', name: 'Dveře', img: 'img/dvere.jpg', time: 30, price: { sedan: 547, suv: 567 },
+    { id: 'dvere', name: 'Dveře', img: 'img/dvere.jpg', time: 30, price: { sedan: 547, suv: 717 },
       desc: 'Detailní čištění vnitřních stran všech dveří, madel a kapsiček, včetně impregnace a ochrany materiálů.',
       includes: ['Vnitřní strany všech dveří', 'Madla, kapsy a odkládací prostory', 'Impregnace a ochrana plastů a kůže'],
       forWho: 'Kapsy ve dveřích bývají nejzapomenutější místo v autě – drobky, účtenky, rozlité pití.' },
-    { id: 'mezidverni', name: 'Mezidveřní prostory', img: 'img/mezidverni.jpg', time: 30, price: { sedan: 737, suv: 769 },
+    { id: 'mezidverni', name: 'Mezidveřní prostory', img: 'img/mezidverni.jpg', time: 30, price: { sedan: 737, suv: 917 },
       desc: 'Parní čištění těsnění, pantů a skrytých míst mezi dveřmi – odstranění mastnoty, prachu a usazenin, impregnace gumového těsnění.',
       includes: ['Parní čištění prahů a pantů', 'Vyčištění těsnění dveří', 'Impregnace gumového těsnění (nepřimrzá v zimě)'],
       forWho: 'Před prodejem auta a před zimou – ošetřené těsnění nepřimrzá a déle vydrží.' },
-    { id: 'plasty', name: 'Plasty, kůže, prahy', img: 'img/plasty.jpg', time: 60, price: { sedan: 957, suv: 997 },
+    { id: 'plasty', name: 'Plasty, kůže, prahy', img: 'img/plasty.jpg', time: 60, price: { sedan: 957, suv: 1197 },
       desc: 'Péče o povrchy interiéru: vyčištění, ošetření a impregnace plastových a kožených částí.',
       includes: ['Čištění a ošetření palubní desky a plastů', 'Čištění kůže přípravkem s lanolinem', 'Impregnace proti vysychání a otěru', 'Čištění prahů'],
       forWho: 'Kožená sedadla, která ztrácejí lesk, nebo plasty vybledlé sluncem.' },
-    { id: 'znecisteny', name: 'Znečištěný interiér', img: 'img/znecisteny.jpg', time: 60, price: { sedan: 957, suv: 997 },
+    { id: 'znecisteny', name: 'Znečištěný interiér', img: 'img/znecisteny.jpg', time: 60, price: { sedan: 957, suv: 1197 },
       desc: 'Důkladné odstranění nečistot při nadměrném znečištění – jehličí, chlupy, bláto, piliny, pyl.',
       includes: ['Odstranění hrubých nečistot', 'Vysátí speciálními nástavci (chlupy, jehličí)', 'Vyčištění zavazadlového prostoru'],
       forWho: 'Po stromečku, po stěhování, po psovi nebo po stavbě.' },
-    { id: 'sklo', name: 'Sklo a zrcátka', img: 'img/sklo.jpg', time: 30, price: { sedan: 737, suv: 769 },
+    { id: 'sklo', name: 'Sklo a zrcátka', img: 'img/sklo.jpg', time: 30, price: { sedan: 737, suv: 917 },
       desc: 'Profesionální ruční mytí a leštění všech skel a zrcátek – vnitřních i vnějších, beze šmouh.',
       includes: ['Všechna skla zevnitř i zvenku', 'Obě zpětná zrcátka', 'Ekologický saponát a leštění beze šmouh'],
       forWho: 'Před zimou a před dlouhou cestou – čisté sklo znamená bezpečný výhled.' },
-    { id: 'ozon', name: 'Ozón', img: 'img/ozon.jpg', time: 30, price: { sedan: 317, suv: 327 },
+    { id: 'ozon', name: 'Ozón', img: 'img/ozon.jpg', time: 30, price: { sedan: 317, suv: 477 },
       desc: 'Odstranění zápachů, bakterií, virů a alergenů z interiéru ozónovou dezinfekcí. Ideální pro alergiky nebo po převozu zvířat.',
       includes: ['Ozónová dezinfekce celého interiéru', 'Odstranění zápachu kouře, zvířat i zatuchliny', 'Likvidace plísní, bakterií a virů'],
       forWho: 'Alergici a astmatici, auto po kuřákovi, ojetina z bazaru, auto po psovi.' },
-    { id: 'klimatizace', name: 'Klimatizace', img: 'img/klimatizace.jpg', time: 45, price: { sedan: 547, suv: 567 },
+    { id: 'klimatizace', name: 'Klimatizace', img: 'img/klimatizace.jpg', time: 45, price: { sedan: 547, suv: 717 },
       desc: 'Vyčištění klimatizace ozónem – eliminuje bakterie, plísně a zápach z výdechů.',
       includes: ['Ozónové vyčištění klimatizačního okruhu', 'Odstranění zápachu z výdechů', 'Doporučeno 1× ročně, nejlépe na jaře'],
       forWho: 'Když po zapnutí klimatizace cítíte zatuchlinu.' },
-    { id: 'nadrz', name: 'Palivová nádrž', img: 'img/nadrz.jpg', time: 15, price: { sedan: 357, suv: 357 },
+    { id: 'nadrz', name: 'Palivová nádrž', img: 'img/nadrz.jpg', time: 15, price: { sedan: 357, suv: 507 },
       desc: 'Parní čištění hrdla nádrže pro hygienu a bezpečnost – odstranění usazenin, zápachu a nečistot.',
       includes: ['Parní čištění hrdla a víčka nádrže', 'Odstranění usazenin a zápachu paliva'],
       forWho: 'Detail, který ocení každý, kdo tankuje sám.' }
@@ -166,7 +166,7 @@
     const s = selection();
     const veh = state.vehicle === 'sedan' ? 'Osobní auto' : 'SUV / MPV / dodávka';
     const list = `<li><span>Vozidlo</span><span>${veh}</span></li>` + (s.items.length ? s.items.map(([n, p]) => `<li><span>${n}</span><span>${fmt(p)}</span></li>`).join('') : '<li><span style="color:var(--muted)">Zatím nic nevybráno</span><span></span></li>');
-    [['calcList', 'calcTotal', 'calcTime'], ['bookList', 'bookTotal', 'bookTime']].forEach(([l, t, m]) => {
+    [['calcList', 'calcTotal', 'calcTime'], ['bookList', 'bookTotal', 'bookTime'], ['bookList2', 'bookTotal2', 'bookTime2']].forEach(([l, t, m]) => {
       const L = document.getElementById(l), T = document.getElementById(t), M = document.getElementById(m);
       if (L) L.innerHTML = list;
       if (T) T.textContent = fmt(s.total);
@@ -198,6 +198,15 @@
     bookAddons.innerHTML = ADDONS.map(a => `<label class="opt${state.addons.has(a.id) ? ' on' : ''}" style="background:var(--paper);border-color:var(--line)"><input type="checkbox" name="ba" value="${a.id}"${state.addons.has(a.id) ? ' checked' : ''}><span class="t" style="color:var(--ink)">${a.name}<small style="color:var(--muted)">${fmtTime(a.time)}</small></span><span class="p" style="color:var(--ink)">${fmt(a.price[state.vehicle])}</span></label>`).join('');
     renderSummary();
   }
+
+  const bookForm = document.getElementById('bookForm');
+  if (bookForm) bookForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const m = document.getElementById('bMail');
+    const ok = document.getElementById('bName').value.trim() && document.getElementById('bPhone').value.trim() && m.validity.valid && m.value && document.getElementById('bGdpr').checked;
+    document.getElementById('bErr').classList.toggle('show', !ok);
+    if (ok) { document.getElementById('bookDone').classList.add('show'); document.getElementById('bookDone').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  });
 
   const cForm = document.getElementById('contactForm');
   if (cForm) cForm.addEventListener('submit', e => {
@@ -265,15 +274,16 @@
     stk: 'STK a úkony v registru vozidel | Čistě v autě',
     voucher: 'Dárkový poukaz na čištění auta | Čistě v autě',
     'o-nas': 'O nás | Čistě v autě', kontakt: 'Kontakt | Čistě v autě',
-    'moje-rezervace': 'Moje rezervace | Čistě v autě', admin: 'Správa rezervací | Čistě v autě',
     'ochrana-udaju': 'Ochrana osobních údajů | Čistě v autě', 'obchodni-podminky': 'Obchodní podmínky | Čistě v autě'
   };
-  const HOME_ANCHORS = ['programy', 'kalkulacka', 'doplnky', 'postup', 'recenze', 'faq'];
+  const HOME_ANCHORS = ['programy', 'kalkulacka', 'doplnky', 'postup', 'recenze', 'faq', 'kde'];
+  const VIEW_ANCHORS = { 'voucher-koupit': 'voucher' };
 
   function route() {
     let h = (location.hash || '#domu').slice(1);
     let view = h, scrollTo = null;
     if (HOME_ANCHORS.includes(h)) { view = 'domu'; scrollTo = h; }
+    else if (VIEW_ANCHORS[h]) { view = VIEW_ANCHORS[h]; scrollTo = h; }
     else if (byId(h)) { renderService(h); view = 'sluzba'; }
     else if (!TITLES[h]) { view = 'domu'; }
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.dataset.view === view));
