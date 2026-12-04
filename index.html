@@ -367,41 +367,22 @@
 <div class="view" data-view="objednavka">
   <div class="page-head"><div class="wrap">
     <h1>Rezervace termínu</h1>
-    <p class="lead">Online rezervace přes Reservio – vidíte volné termíny a potvrzení dostanete okamžitě. Raději voláte? <a href="tel:+420774446477">774 446 477</a></p>
+    <p class="lead">Vyberte si službu a volný termín – potvrzení dostanete okamžitě. Raději voláte? <a href="tel:+420774446477">774 446 477</a></p>
   </div></div>
   <section class="tight">
     <div class="wrap">
-      <div class="resv">
+      <div class="resv-top">
         <div>
-          <h2>Vytvořte si rezervaci online</h2>
-          <p style="color:var(--muted);max-width:56ch">V rezervační aplikaci vyberete službu, den a čas, který vám vyhovuje. Rezervaci můžete kdykoliv změnit nebo zrušit – stačí kliknout na odkaz v potvrzení.</p>
-          <ul class="proof" style="grid-template-columns:1fr;margin:0 0 24px">
-            <li><svg><use href="#i-check"/></svg>Volné termíny v reálném čase</li>
-            <li><svg><use href="#i-check"/></svg>Potvrzení e-mailem a připomínka před termínem</li>
-            <li><svg><use href="#i-check"/></svg>Bez registrace, zabere minutu</li>
-          </ul>
-          <div class="resv-actions">
-            <div class="reservio-button-container"
-                 data-text="Vytvořit rezervaci"
-                 data-size="large"
-                 data-color="#DC0000"
-                 data-url="https://jan-princ.reservio.com">
-            </div>
-            <a class="btn btn-primary btn-lg" id="reservioFallback" href="https://jan-princ.reservio.com" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>Vytvořit rezervaci</a>
-            <a class="btn btn-ghost btn-lg" href="tel:+420774446477"><svg><use href="#i-phone"/></svg>Zavolat 774 446 477</a>
-          </div>
-          <p class="hint" style="font-size:.88rem;color:var(--muted);margin:14px 0 0">Před příjezdem prosím vykliďte osobní věci z interiéru. Potřebujete auto vyzvednout nebo máte speciální požadavek? Napište to do poznámky v rezervaci, nebo zavolejte.</p>
+          <h2>Vyberte službu a termín</h2>
+          <p style="color:var(--muted);max-width:60ch;margin:0">Rezervace běží přímo tady na webu. Vyberte službu, den a čas – potvrzení dostanete e-mailem a před termínem vám pošleme připomínku. Rezervaci můžete kdykoliv změnit nebo zrušit přes odkaz v potvrzení.</p>
         </div>
-        <div class="resv-card">
-          <div class="calc-sum" style="border:1px solid var(--line);position:static">
-            <h3>Váš výběr z kalkulačky</h3>
-            <ul id="bookList"></ul>
-            <div class="total"><span>Celkem</span><b id="bookTotal">0 Kč</b></div>
-            <div class="time" id="bookTime"></div>
-            <p class="note">Při rezervaci zvolte stejné služby v nabídce Reservia. Ceny jsou konečné včetně DPH, platba až na místě – hotově, kartou nebo CCS kartou.</p>
-          </div>
-        </div>
+        <div class="resv-mini" id="resvMini"><span>Váš výběr z kalkulačky</span><b id="bookTotal">0 Kč</b><small id="bookTime"></small></div>
       </div>
+      <div class="resv-frame">
+        <iframe src="https://jan-princ.reservio.com" title="Online rezervace – Čistě v autě (Reservio)" loading="lazy" allow="payment" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <p class="hint" style="font-size:.9rem;color:var(--muted);margin:14px 0 0">Nenačítá se formulář? Otevřete rezervaci <a href="https://jan-princ.reservio.com" target="_blank" rel="noopener">v novém okně</a>, nebo zavolejte na <a href="tel:+420774446477">774 446 477</a>. Před příjezdem prosím vykliďte osobní věci z interiéru.</p>
+      <ul id="bookList" hidden></ul>
     </div>
   </section>
   <section>
@@ -664,7 +645,6 @@
 <div class="demo-badge" title="Návrh nového webu pro cistevaute.cz"><i></i>Návrh · Ascendio</div>
 
 <script src="app.js"></script>
-<script src="https://cdn.reservio.com/widget/button-bundle.js"></script>
 <script src="https://www.voucherino.com/dist/iframe/v2/js/partner.min.js"></script>
 </body>
 </html>

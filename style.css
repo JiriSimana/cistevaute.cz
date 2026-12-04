@@ -544,3 +544,14 @@ html,body{overflow-x:clip}
 .gmap{border-radius:18px;overflow:hidden;background:var(--sky);min-height:300px}
 .gmap iframe{display:block;width:100%}
 #voucherino{min-height:200px}
+
+/* ===== Reservio – vestavěná rezervace ===== */
+.resv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+.resv-mini{background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;display:grid;gap:2px;min-width:220px}
+.resv-mini span{font-size:.8rem;color:#BDBDBD}
+.resv-mini b{font-size:1.4rem;letter-spacing:-.02em}
+.resv-mini small{font-size:.8rem;color:#BDBDBD}
+.resv-mini.empty{display:none}
+.resv-frame{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.resv-frame iframe{display:block;width:100%;height:min(900px,calc(100vh - 140px));min-height:620px;border:0}
+@media (max-width:700px){.resv-frame{border-radius:12px;margin:0 -8px}.resv-frame iframe{height:calc(100vh - 110px);height:calc(100svh - 110px);min-height:560px}}

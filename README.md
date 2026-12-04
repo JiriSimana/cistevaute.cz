@@ -11,7 +11,7 @@ Demo nového webu pro cistevaute.cz (Ascendio). Statický web bez build kroku �
 
 ## Rezervace a poukazy
 
-Rezervace běží přes Reservio (widget + odkaz na jan-princ.reservio.com), prodej poukazů přes Voucherino (widget na stránce Dárkový poukaz). Poptávkový a kontaktní formulář jsou zatím ukázkové (bez odeslání).
+Rezervace běží přes Reservio (vestavěný iframe jan-princ.reservio.com na stránce Rezervace), prodej poukazů přes Voucherino (widget na stránce Dárkový poukaz). Poptávkový a kontaktní formulář jsou zatím ukázkové (bez odeslání).
 
 ## Nasazení
 

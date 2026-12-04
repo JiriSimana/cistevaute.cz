@@ -171,6 +171,7 @@
       if (L) L.innerHTML = list;
       if (T) T.textContent = fmt(s.total);
       if (M) M.textContent = s.time ? `Orientační doba čištění: ${fmtTime(s.time)}` : '';
+      const mini = document.getElementById('resvMini'); if (mini) mini.classList.toggle('empty', !s.items.length);
     });
   }
 
@@ -335,16 +336,6 @@
     gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') gal.scrollBy({ left: 280, behavior: 'smooth' }); if (e.key === 'ArrowLeft') gal.scrollBy({ left: -280, behavior: 'smooth' }); });
     gal.tabIndex = 0;
   }
-
-  /* ---------- RESERVIO FALLBACK ---------- */
-  const rc = document.querySelector('.reservio-button-container');
-  if (rc) {
-    const obs = new MutationObserver(() => { if (rc.children.length) document.getElementById('reservioFallback').style.display = 'none'; });
-    obs.observe(rc, { childList: true });
-  }
-
-  window.CVA = { PROGRAMS, ADDONS, state, fmt, fmtTime, byId, selection, renderCalc, renderBook, renderSummary, route };
-  document.addEventListener('cva:route', route);
 
   /* ---------- INIT ---------- */
   renderCalc(); renderBook(); route();
