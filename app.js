@@ -166,7 +166,7 @@
     const s = selection();
     const veh = state.vehicle === 'sedan' ? 'Osobní auto' : 'SUV / MPV / dodávka';
     const list = `<li><span>Vozidlo</span><span>${veh}</span></li>` + (s.items.length ? s.items.map(([n, p]) => `<li><span>${n}</span><span>${fmt(p)}</span></li>`).join('') : '<li><span style="color:var(--muted)">Zatím nic nevybráno</span><span></span></li>');
-    [['calcList', 'calcTotal', 'calcTime'], ['bookList', 'bookTotal', 'bookTime'], ['bookList2', 'bookTotal2', 'bookTime2']].forEach(([l, t, m]) => {
+    [['calcList', 'calcTotal', 'calcTime'], ['bookList', 'bookTotal', 'bookTime']].forEach(([l, t, m]) => {
       const L = document.getElementById(l), T = document.getElementById(t), M = document.getElementById(m);
       if (L) L.innerHTML = list;
       if (T) T.textContent = fmt(s.total);
@@ -199,15 +199,6 @@
     bookAddons.innerHTML = ADDONS.map(a => `<label class="opt${state.addons.has(a.id) ? ' on' : ''}" style="background:var(--paper);border-color:var(--line)"><input type="checkbox" name="ba" value="${a.id}"${state.addons.has(a.id) ? ' checked' : ''}><span class="t" style="color:var(--ink)">${a.name}<small style="color:var(--muted)">${fmtTime(a.time)}</small></span><span class="p" style="color:var(--ink)">${fmt(a.price[state.vehicle])}</span></label>`).join('');
     renderSummary();
   }
-
-  const bookForm = document.getElementById('bookForm');
-  if (bookForm) bookForm.addEventListener('submit', e => {
-    e.preventDefault();
-    const m = document.getElementById('bMail');
-    const ok = document.getElementById('bName').value.trim() && document.getElementById('bPhone').value.trim() && m.validity.valid && m.value && document.getElementById('bGdpr').checked;
-    document.getElementById('bErr').classList.toggle('show', !ok);
-    if (ok) { document.getElementById('bookDone').classList.add('show'); document.getElementById('bookDone').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-  });
 
   const cForm = document.getElementById('contactForm');
   if (cForm) cForm.addEventListener('submit', e => {

@@ -381,53 +381,8 @@
       <div class="resv-frame">
         <iframe src="https://jan-princ.reservio.com" title="Online rezervace – Čistě v autě (Reservio)" loading="lazy" allow="payment" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
-      <p class="hint" style="font-size:.9rem;color:var(--muted);margin:14px 0 0">Nenačítá se formulář? Otevřete rezervaci <a href="https://jan-princ.reservio.com" target="_blank" rel="noopener">v novém okně</a>, nebo zavolejte na <a href="tel:+420774446477">774 446 477</a>. Před příjezdem prosím vykliďte osobní věci z interiéru.</p>
+      <p class="hint" style="font-size:.9rem;color:var(--muted);margin:14px 0 0">Nenačítá se formulář? Otevřete rezervaci <a href="https://jan-princ.reservio.com" target="_blank" rel="noopener">v novém okně</a>, nebo zavolejte na <a href="tel:+420774446477">774 446 477</a>. Potřebujete auto vyzvednout nebo máte speciální požadavek? Napište to do poznámky v rezervaci, nebo zavolejte. Před příjezdem prosím vykliďte osobní věci z interiéru.</p>
       <ul id="bookList" hidden></ul>
-    </div>
-  </section>
-  <section>
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Nebo nám pošlete poptávku</h2>
-        <p>Hodí se, když potřebujete vyzvednout auto, máte speciální požadavek nebo chcete termín mimo běžnou provozní dobu. Ozveme se a domluvíme detaily.</p>
-      </div>
-      <div class="book">
-        <form class="form-card" id="bookForm" novalidate>
-          <h3>Vozidlo a služby</h3>
-          <div class="vehicle-pick" style="margin-bottom:20px">
-            <label><input type="radio" name="bv" value="sedan" checked><span><svg><use href="#i-sedan"/></svg>Osobní auto<small>hatchback, sedan, kombi</small></span></label>
-            <label><input type="radio" name="bv" value="suv"><span><svg><use href="#i-suv"/></svg>SUV / MPV<small>7místné, větší vozy</small></span></label>
-            <label><input type="radio" name="bv" value="van"><span><svg><use href="#i-van"/></svg>Dodávka<small>cena jako SUV</small></span></label>
-          </div>
-          <div class="opts" id="bookPrograms" style="margin-bottom:12px"></div>
-          <div class="opts" id="bookAddons" style="margin-bottom:24px"></div>
-          <h3>Termín a kontakt</h3>
-          <div class="row2">
-            <div class="fg"><label for="bDate">Preferovaný den</label><input type="date" id="bDate"></div>
-            <div class="fg"><label for="bTime">Čas přistavení</label><select id="bTime"><option>Dopoledne (7.30–12.00)</option><option>Odpoledne (12.00–16.00)</option><option>Večer po domluvě</option><option>Sobota po domluvě</option></select></div>
-          </div>
-          <div class="row2">
-            <div class="fg"><label for="bName">Jméno a příjmení</label><input id="bName" required autocomplete="name"></div>
-            <div class="fg"><label for="bPhone">Telefon</label><input id="bPhone" type="tel" required autocomplete="tel" inputmode="tel"></div>
-          </div>
-          <div class="fg"><label for="bMail">E-mail</label><input id="bMail" type="email" required autocomplete="email"></div>
-          <div class="fg"><label class="check"><input type="checkbox" id="bPickup"><span><b style="color:var(--ink)">Chci vyzvednout auto</b> – zavoláme vám a domluvíme místo, čas a cenu dopravy.</span></label></div>
-          <div class="fg"><label for="bNote">Poznámka</label><textarea id="bNote" rows="3" placeholder="Např. auto po psovi, skvrna na zadní sedačce, adresa pro vyzvednutí…"></textarea></div>
-          <div class="fg"><label class="check"><input type="checkbox" id="bGdpr" required><span>Souhlasím se zpracováním osobních údajů pro vyřízení poptávky. <a href="#ochrana-udaju">Zásady ochrany osobních údajů</a></span></label></div>
-          <p class="err" id="bErr">Zkontrolujte prosím jméno, telefon, e-mail a souhlas.</p>
-          <button class="btn btn-primary btn-lg" type="submit" style="width:100%;justify-content:center"><svg><use href="#i-mail"/></svg>Odeslat poptávku</button>
-          <div class="done" id="bookDone" style="margin-top:16px"><h3>Poptávka připravena k odeslání</h3><p style="margin:0;font-size:.9rem;color:var(--muted)">Ukázka: v ostré verzi poptávka dorazí na objednavka@cistevaute.cz a zákazník dostane automatické potvrzení.</p></div>
-        </form>
-        <div class="summary">
-          <div class="calc-sum" style="border:1px solid var(--line)">
-            <h3>Shrnutí poptávky</h3>
-            <ul id="bookList2"></ul>
-            <div class="total"><span>Celkem</span><b id="bookTotal2">0 Kč</b></div>
-            <div class="time" id="bookTime2"></div>
-            <p class="note">Potvrzení termínu vám pošleme SMS nebo zavoláme.</p>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 </div>
