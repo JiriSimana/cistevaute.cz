@@ -87,7 +87,7 @@
         <p class="lead">Profesionální čištění interiérů automobilů v Plzni. Zbavíme váš vůz prachu, zápachu i alergenů – rychle, důkladně a za férovou cenu.</p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#objednavka"><svg><use href="#i-cal"/></svg>Rezervovat termín</a>
-          <a class="btn btn-ghost btn-lg" href="#kalkulacka"><svg><use href="#i-sparkle"/></svg>Spočítat cenu</a>
+          <a class="btn btn-ghost btn-lg" href="#cenik">Zobrazit ceník</a>
         </div>
         <ul class="proof">
           <li><svg><use href="#i-check"/></svg>Prostředky šetrné k dětem i alergikům</li>
@@ -143,40 +143,6 @@
         <p>Pro běžnou údržbu stačí Jednička. Když je potřeba hloubkové čištění sedaček a koberců – po dětech, psovi, před prodejem či vrácením leasingové společnosti – zvolte Dvojku. Oba programy jde doplnit o cokoliv z devíti doplňkových služeb.</p>
       </div>
       <div class="programs" id="programCards"></div>
-    </div>
-  </section>
-
-  <section id="kalkulacka" class="tight">
-    <div class="wrap">
-      <div class="calc">
-        <div>
-          <h2>Spočítejte si cenu předem</h2>
-          <p class="sub">Vyberte typ vozu, program a doplňky. Cenu i délku čištění vidíte hned – žádné překvapení při předání.</p>
-          <fieldset>
-            <legend>Typ vozidla</legend>
-            <div class="seg" id="calcVehicle">
-              <label><input type="radio" name="cv" value="sedan" checked><span>Osobní auto</span></label>
-              <label><input type="radio" name="cv" value="suv"><span>SUV, MPV, dodávka</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Hlavní program</legend>
-            <div class="opts" id="calcPrograms"></div>
-          </fieldset>
-          <fieldset>
-            <legend>Doplňkové programy</legend>
-            <div class="opts" id="calcAddons"></div>
-          </fieldset>
-        </div>
-        <div class="calc-sum">
-          <h3>Vaše čištění</h3>
-          <ul id="calcList"></ul>
-          <div class="total"><span>Celkem</span><b id="calcTotal">0 Kč</b></div>
-          <div class="time" id="calcTime"></div>
-          <a class="btn btn-primary btn-lg" href="#objednavka" id="calcBook"><svg><use href="#i-cal"/></svg>Objednat čištění za vypočtenou cenu</a>
-          <p class="note">Ceny jsou konečné včetně DPH. Při nadměrném znečištění vás na případný doplatek upozorníme předem.</p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -356,8 +322,8 @@
       </div>
       <p style="margin-top:18px;color:var(--muted);font-size:.95rem">Vyzvednutí a přistavení vozu účtujeme podle vzdálenosti – cenu domluvíme předem po telefonu. Speciální požadavky prosím konzultujte před objednáním.</p>
       <div class="band" style="margin-top:36px">
-        <div><h2>Nevíte, který program vybrat?</h2><p>Spočítejte si cenu v kalkulačce, nebo zavolejte – poradíme podle stavu auta.</p></div>
-        <div class="acts"><a class="btn btn-white" href="#kalkulacka">Kalkulačka ceny</a><a class="btn btn-ghost" style="border-color:rgba(255,255,255,.5);color:#fff" href="#objednavka">Rezervovat termín</a></div>
+        <div><h2>Nevíte, který program vybrat?</h2><p>Zavolejte nám – poradíme podle stavu auta. Nebo rovnou rezervujte termín online.</p></div>
+        <div class="acts"><a class="btn btn-white" href="#objednavka">Rezervovat termín</a><a class="btn btn-ghost" style="border-color:rgba(255,255,255,.5);color:#fff" href="tel:+420774446477">774 446 477</a></div>
       </div>
     </div>
   </section>
@@ -376,13 +342,11 @@
           <h2>Vyberte službu a termín</h2>
           <p style="color:var(--muted);max-width:60ch;margin:0">Rezervace běží přímo tady na webu. Vyberte službu, den a čas – potvrzení dostanete e-mailem a před termínem vám pošleme připomínku. Rezervaci můžete kdykoliv změnit nebo zrušit přes odkaz v potvrzení.</p>
         </div>
-        <div class="resv-mini" id="resvMini"><span>Váš výběr z kalkulačky</span><b id="bookTotal">0 Kč</b><small id="bookTime"></small></div>
       </div>
       <div class="resv-frame">
         <iframe src="https://cistevaute.reservio.com" title="Online rezervace – Čistě v autě (Reservio)" loading="lazy" allow="payment" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
       <p class="hint" style="font-size:.9rem;color:var(--muted);margin:14px 0 0">Nenačítá se formulář? Otevřete rezervaci <a href="https://cistevaute.reservio.com" target="_blank" rel="noopener">v novém okně</a>, nebo zavolejte na <a href="tel:+420774446477">774 446 477</a>. Potřebujete auto vyzvednout nebo máte speciální požadavek? Napište to do poznámky v rezervaci, nebo zavolejte. Před příjezdem prosím vykliďte osobní věci z interiéru.</p>
-      <ul id="bookList" hidden></ul>
     </div>
   </section>
 </div>

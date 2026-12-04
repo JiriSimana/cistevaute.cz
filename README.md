@@ -6,7 +6,7 @@ Demo nového webu pro cistevaute.cz (Ascendio). Statický web bez build kroku �
 
 - `index.html` – všechny stránky (hash routing: `#sluzby`, `#cenik`, `#objednavka`, `#stk`, `#voucher`, `#o-nas`, `#kontakt`, detail každé služby např. `#tepovani`)
 - `style.css` – styly dle logomanuálu (Montserrat, červená #DC0000, černá, bílá)
-- `app.js` – data služeb a ceník, kalkulačka, router, navigace
+- `app.js` – data služeb a ceník, router, navigace
 - `img/` – fotky a logo
 
 ## Rezervace a poukazy

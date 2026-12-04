@@ -268,7 +268,7 @@
     'o-nas': 'O nás | Čistě v autě', kontakt: 'Kontakt | Čistě v autě',
     'ochrana-udaju': 'Ochrana osobních údajů | Čistě v autě', 'obchodni-podminky': 'Obchodní podmínky | Čistě v autě'
   };
-  const HOME_ANCHORS = ['programy', 'kalkulacka', 'doplnky', 'postup', 'recenze', 'faq', 'kde'];
+  const HOME_ANCHORS = ['programy', 'doplnky', 'postup', 'recenze', 'faq', 'kde'];
   const VIEW_ANCHORS = { 'voucher-koupit': 'voucher' };
 
   function route() {
