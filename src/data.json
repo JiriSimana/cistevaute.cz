@@ -1,0 +1,324 @@
+{
+  "site": {
+    "name": "Čistě v autě",
+    "url": "https://cistevaute.cz",
+    "phone": "774 446 477",
+    "phoneIntl": "+420774446477",
+    "phone2": "773 909 377",
+    "phone2Intl": "+420773909377",
+    "email": "objednavka@cistevaute.cz",
+    "street": "Kapitána Jaroše 1333/27",
+    "city": "326 00 Plzeň – Slovany",
+    "operator": "NOVASAVE s.r.o.",
+    "ico": "03399389",
+    "reservio": "https://cistevaute.reservio.com",
+    "mapsEmbed": "https://www.google.com/maps?q=Kapit%C3%A1na%20Jaro%C5%A1e%201333%2F27%2C%20326%2000%20Plze%C5%88&z=16&output=embed",
+    "mapsLink": "https://mapy.cz/zakladni?q=Kapit%C3%A1na%20Jaro%C5%A1e%201333%2F27%2C%20Plze%C5%88"
+  },
+  "vehicles": [
+    {
+      "id": "sedan",
+      "name": "Sedan",
+      "long": "Osobní auto (sedan, hatchback, kombi)"
+    },
+    {
+      "id": "suv",
+      "name": "SUV / MPV",
+      "long": "SUV, MPV, 7místné vozy"
+    },
+    {
+      "id": "van",
+      "name": "Dodávka",
+      "long": "Dodávky a užitkové vozy"
+    }
+  ],
+  "programs": [
+    {
+      "id": "jednicka",
+      "slug": "program-jednicka",
+      "name": "Program Jednička",
+      "short": "Jednička",
+      "tag": "Základní čištění",
+      "title": "Program Jednička – základní čištění interiéru auta | Čistě v autě Plzeň",
+      "description": "Základní čištění interiéru auta v Plzni za 60 minut: vysátí, koberečky, skla, plasty a kůže, provonění. Sedan 957 Kč, SUV/MPV a dodávka 1 197 Kč.",
+      "img": "img/program-jednicka.jpg",
+      "time": 60,
+      "price": {
+        "sedan": 957,
+        "suv": 1197,
+        "van": 1197
+      },
+      "desc": "Základní čištění interiéru pro běžně znečištěná auta. Ideální jako pravidelná péče jednou za pár měsíců.",
+      "includes": [
+        "Kompletní vysátí interiéru (koberce, sedačky) a zavazadlového prostoru",
+        "Čištění koberečků",
+        "Umytí a vyleštění čelního skla zvenku i zevnitř",
+        "Vyčištění plastů, palubní desky a kůže",
+        "Ošetření povrchů a provonění interiéru"
+      ],
+      "forWho": "Pro auta, která chcete udržovat v kondici: rodinné vozy po běžném provozu, služební auta, vůz před víkendovým výletem.",
+      "combine": [
+        "ozon",
+        "klimatizace",
+        "tepovani"
+      ],
+      "acc": "Jedničku"
+    },
+    {
+      "id": "dvojka",
+      "slug": "program-dvojka",
+      "name": "Program Dvojka",
+      "short": "Dvojka",
+      "tag": "Hloubkové čištění",
+      "featured": true,
+      "title": "Program Dvojka – hloubkové čištění interiéru auta | Čistě v autě Plzeň",
+      "description": "Hloubkové čištění interiéru auta v Plzni: tepování sedaček, všechna skla, dveře, plasty a kůže, provonění. Sedan 2 857 Kč, SUV/MPV a dodávka 3 177 Kč.",
+      "img": "img/program-dvojka.jpg",
+      "time": 180,
+      "price": {
+        "sedan": 2857,
+        "suv": 3177,
+        "van": 3177
+      },
+      "desc": "Hloubkové čištění silně znečištěného interiéru. Doporučeno po delším provozu, se zvířaty, dětmi, před prodejem nebo po práci v náročném prostředí.",
+      "includes": [
+        "Vše z programu Jednička",
+        "Důkladné vysátí interiéru a zavazadlového prostoru",
+        "Tepování – hloubkové čištění čalouněných sedaček",
+        "Umytí a vyleštění vnitřní i vnější strany všech skel a obou zpětných zrcátek",
+        "Vyčištění plastů a kůže",
+        "Vyčištění vnitřní strany všech dveří",
+        "Provonění profesionální vůní"
+      ],
+      "forWho": "Když má auto vypadat jako nové: před prodejem, při vrácení leasingové společnosti, po psovi nebo dětech, po zimě, nebo když si na skvrny na sedačkách už netroufáte sami.",
+      "combine": [
+        "ozon",
+        "mezidverni",
+        "nadrz"
+      ],
+      "acc": "Dvojku"
+    }
+  ],
+  "addons": [
+    {
+      "id": "tepovani",
+      "slug": "tepovani-aut",
+      "name": "Tepování interiéru",
+      "img": "img/tepovani.jpg",
+      "time": 60,
+      "price": {
+        "sedan": 957,
+        "suv": 1197,
+        "van": 1197
+      },
+      "title": "Tepování interiéru auta v Plzni – sedačky, koberečky, pásy | Čistě v autě",
+      "description": "Mokré tepování sedaček, koberečků a bezpečnostních pásů v Plzni. Odstranění skvrn, chlupů a zapracovaných nečistot. Od 957 Kč, 60 minut.",
+      "desc": "Hloubkové mokré tepování sedaček, koberečků a bezpečnostních pásů. Při silném znečištění nebo jako prevence.",
+      "includes": [
+        "Tepování všech sedaček",
+        "Tepování koberečků a podlahy",
+        "Čištění bezpečnostních pásů",
+        "Odstranění skvrn a nečistot (jehličí, chlupy, bláto, pyl atd.)"
+      ],
+      "forWho": "Skvrny od kávy, dětská sedačka po létě, chlupy od psa v čalounění."
+    },
+    {
+      "id": "znecisteny",
+      "slug": "znecisteny-interier",
+      "name": "Znečištěný interiér",
+      "img": "img/znecisteny.jpg",
+      "time": 60,
+      "price": {
+        "sedan": 957,
+        "suv": 1197,
+        "van": 1197
+      },
+      "title": "Čištění silně znečištěného interiéru auta | Čistě v autě Plzeň",
+      "description": "Důkladné odstranění hrubých nečistot z interiéru auta – jehličí, chlupy, bláto, piliny, pyl. Plzeň, od 957 Kč.",
+      "desc": "Důkladné odstranění nečistot při nadměrném znečištění – jehličí, chlupy, bláto, piliny, pyl.",
+      "includes": [
+        "Odstranění hrubých nečistot",
+        "Vysátí speciálními nástavci (chlupy, jehličí)",
+        "Vyčištění zavazadlového prostoru"
+      ],
+      "forWho": "Po stromečku, po stěhování, po psovi nebo po stavbě."
+    },
+    {
+      "id": "ozon",
+      "slug": "ozonova-dezinfekce",
+      "name": "Ozón",
+      "img": "img/ozon.jpg",
+      "time": 30,
+      "price": {
+        "sedan": 317,
+        "suv": 477,
+        "van": 477
+      },
+      "title": "Ozónová dezinfekce auta – odstranění zápachu a alergenů | Čistě v autě Plzeň",
+      "description": "Ozónová dezinfekce interiéru auta v Plzni: likvidace zápachu, bakterií, virů, plísní a alergenů. Od 317 Kč, 30 minut.",
+      "desc": "Odstranění zápachů, bakterií, virů a alergenů z interiéru ozónovou dezinfekcí. Ideální pro alergiky nebo po převozu zvířat.",
+      "includes": [
+        "Ozónová dezinfekce celého interiéru",
+        "Odstranění zápachu kouře, zvířat i zatuchliny",
+        "Likvidace plísní, bakterií a virů"
+      ],
+      "forWho": "Alergici a astmatici, auto po kuřákovi, ojetina z bazaru, auto po psovi."
+    },
+    {
+      "id": "plasty",
+      "slug": "plasty-kuze-prahy",
+      "name": "Plasty, kůže, prahy",
+      "img": "img/plasty.jpg",
+      "time": 60,
+      "price": {
+        "sedan": 957,
+        "suv": 1197,
+        "van": 1197
+      },
+      "title": "Ošetření plastů, kůže a prahů v autě | Čistě v autě Plzeň",
+      "description": "Vyčištění, ošetření a impregnace plastů, palubní desky, kožených sedadel a prahů. Plzeň, od 957 Kč.",
+      "desc": "Péče o povrchy interiéru: vyčištění, ošetření a impregnace plastových a kožených částí.",
+      "includes": [
+        "Čištění a ošetření palubní desky a plastů",
+        "Čištění kůže přípravkem s lanolinem",
+        "Impregnace proti vysychání a otěru",
+        "Čištění prahů"
+      ],
+      "forWho": "Kožená sedadla, která ztrácejí lesk, nebo plasty vybledlé sluncem."
+    },
+    {
+      "id": "dvere",
+      "slug": "cisteni-dveri",
+      "name": "Dveře – detailní čištění",
+      "img": "img/dvere.jpg",
+      "time": 30,
+      "price": {
+        "sedan": 547,
+        "suv": 717,
+        "van": 717
+      },
+      "title": "Detailní čištění dveří auta zevnitř | Čistě v autě Plzeň",
+      "description": "Detailní čištění vnitřních stran dveří, madel a kapsiček včetně impregnace. Plzeň, od 547 Kč, 30 minut.",
+      "desc": "Detailní čištění vnitřních stran všech dveří, madel a kapsiček, včetně impregnace a ochrany materiálů.",
+      "includes": [
+        "Vnitřní strany všech dveří",
+        "Madla, kapsy a odkládací prostory",
+        "Impregnace a ochrana plastů a kůže"
+      ],
+      "forWho": "Kapsy ve dveřích bývají nejzapomenutější místo v autě – drobky, účtenky, rozlité pití."
+    },
+    {
+      "id": "sklo",
+      "slug": "sklo-a-zrcatka",
+      "name": "Sklo a zrcátka",
+      "img": "img/sklo.jpg",
+      "time": 30,
+      "price": {
+        "sedan": 737,
+        "suv": 917,
+        "van": 917
+      },
+      "title": "Mytí a leštění skel a zrcátek auta | Čistě v autě Plzeň",
+      "description": "Ruční mytí a leštění všech skel a zpětných zrcátek beze šmouh, zevnitř i zvenku. Plzeň, od 737 Kč.",
+      "desc": "Profesionální ruční mytí a leštění všech skel a zrcátek – vnitřních i vnějších, beze šmouh.",
+      "includes": [
+        "Všechna skla zevnitř i zvenku",
+        "Obě zpětná zrcátka",
+        "Ekologický saponát a leštění beze šmouh"
+      ],
+      "forWho": "Před zimou a před dlouhou cestou – čisté sklo znamená bezpečný výhled."
+    },
+    {
+      "id": "mezidverni",
+      "slug": "mezidverni-prostory",
+      "name": "Mezidveřní prostory",
+      "img": "img/mezidverni.jpg",
+      "time": 30,
+      "price": {
+        "sedan": 737,
+        "suv": 917,
+        "van": 917
+      },
+      "title": "Parní čištění mezidveřních prostorů a těsnění | Čistě v autě Plzeň",
+      "description": "Parní čištění prahů, pantů a těsnění dveří, impregnace gumového těsnění proti přimrzání. Plzeň, od 737 Kč.",
+      "desc": "Parní čištění těsnění, pantů a skrytých míst mezi dveřmi – odstranění mastnoty, prachu a usazenin, impregnace gumového těsnění.",
+      "includes": [
+        "Parní čištění prahů a pantů",
+        "Vyčištění těsnění dveří",
+        "Impregnace gumového těsnění (nepřimrzá v zimě)"
+      ],
+      "forWho": "Před prodejem auta a před zimou – ošetřené těsnění nepřimrzá a déle vydrží."
+    },
+    {
+      "id": "klimatizace",
+      "slug": "cisteni-klimatizace",
+      "name": "Klimatizace",
+      "img": "img/klimatizace.jpg",
+      "time": 45,
+      "price": {
+        "sedan": 547,
+        "suv": 717,
+        "van": 717
+      },
+      "title": "Čištění klimatizace auta ozónem | Čistě v autě Plzeň",
+      "description": "Vyčištění klimatizace auta ozónem – odstranění bakterií, plísní a zápachu z výdechů. Plzeň, od 547 Kč, 45 minut.",
+      "desc": "Vyčištění klimatizace ozónem – eliminuje bakterie, plísně a zápach z výdechů.",
+      "includes": [
+        "Ozónové vyčištění klimatizačního okruhu",
+        "Odstranění zápachu z výdechů",
+        "Doporučeno 1× ročně, nejlépe na jaře"
+      ],
+      "forWho": "Když po zapnutí klimatizace cítíte zatuchlinu."
+    },
+    {
+      "id": "nadrz",
+      "slug": "palivova-nadrz",
+      "name": "Palivová nádrž",
+      "img": "img/nadrz.jpg",
+      "time": 15,
+      "price": {
+        "sedan": 357,
+        "suv": 507,
+        "van": 507
+      },
+      "title": "Parní čištění hrdla palivové nádrže | Čistě v autě Plzeň",
+      "description": "Parní čištění hrdla a víčka palivové nádrže – odstranění usazenin a zápachu paliva. Plzeň, od 357 Kč.",
+      "desc": "Parní čištění hrdla nádrže pro hygienu a bezpečnost – odstranění usazenin, zápachu a nečistot.",
+      "includes": [
+        "Parní čištění hrdla a víčka nádrže",
+        "Odstranění usazenin a zápachu paliva"
+      ],
+      "forWho": "Detail, který ocení každý, kdo tankuje sám."
+    }
+  ],
+  "faq": [
+    [
+      "Jak dlouho čištění trvá?",
+      "Program Jednička zabere zhruba hodinu, Dvojka asi tři hodiny. Doplňkové programy přidávají 15–60 minut. Přesný čas vidíte při rezervaci."
+    ],
+    [
+      "Musím auto před příjezdem vyklidit?",
+      "Ano, prosíme o vyklizení osobních věcí z interiéru. Pokud bychom vyklízeli my, prodlužuje to práci a účtujeme poplatek za čas navíc."
+    ],
+    [
+      "Můžete auto vyzvednout a přivézt zpět?",
+      "Ano. Do poznámky v rezervaci napište, že chcete auto vyzvednout – zavoláme vám a domluvíme čas, místo a cenu podle vzdálenosti."
+    ],
+    [
+      "Máte otevřeno i v sobotu nebo večer?",
+      "Po předchozí domluvě ano – večer v pracovní dny i v sobotu. Zavolejte na 774 446 477."
+    ],
+    [
+      "Jak mohu zaplatit?",
+      "Hotově, platební kartou a nově také CCS kartou. Platí se až po čištění na místě."
+    ],
+    [
+      "Je ozón bezpečný pro alergiky a děti?",
+      "Ano. Ozónová dezinfekce ničí plísně, bakterie, viry a alergeny a po vyvětrání v autě nic nezůstává. Právě pro alergiky a astmatiky ji doporučujeme."
+    ],
+    [
+      "Co když má auto speciální znečištění?",
+      "Zvířecí chlupy, bláto, piliny nebo skvrny zvládneme – jen prosíme, dejte nám o tom vědět předem v poznámce nebo telefonicky, ať vyhradíme dost času."
+    ]
+  ]
+}

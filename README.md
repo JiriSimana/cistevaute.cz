@@ -1,18 +1,31 @@
-# Čistě v autě – návrh nového webu
+# Čistě v autě – web
 
-Demo nového webu pro cistevaute.cz (Ascendio). Statický web bez build kroku – HTML, CSS a JavaScript.
+Statický web pro cistevaute.cz (návrh Ascendio). Bez frameworku: HTML se generuje skriptem `build.js` z dat v `src/data.json`.
 
 ## Struktura
 
-- `index.html` – všechny stránky (hash routing: `#sluzby`, `#cenik`, `#objednavka`, `#stk`, `#voucher`, `#o-nas`, `#kontakt`, detail každé služby např. `#tepovani`)
-- `style.css` – styly dle logomanuálu (Montserrat, červená #DC0000, černá, bílá)
-- `app.js` – data služeb a ceník, router, navigace
-- `img/` – fotky a logo
+- `build.js` – generátor stránek (hlavička, patička, SEO meta, JSON-LD, sitemap, robots) → výstup `dist/`
+- `src/data.json` – programy, ceny (sedan / SUV-MPV / dodávka), texty detailů, FAQ, kontakty
+- `src/style.css`, `src/app.js`, `src/icons.svg` – styly, klientský skript, ikony
+- `img/` – fotky a loga
+- `vercel.json` – build, clean URL, 301 přesměrování starých WordPress adres
 
-## Rezervace a poukazy
+## Stránky
 
-Rezervace běží přes Reservio (vestavěný iframe cistevaute.reservio.com na stránce Rezervace), prodej poukazů přes Voucherino (widget na stránce Dárkový poukaz). Poptávkový a kontaktní formulář jsou zatím ukázkové (bez odeslání).
+`/` · `/cisteni-interieru-aut` · `/program-jednicka` · `/program-dvojka` · `/tepovani-aut` · `/znecisteny-interier` · `/ozonova-dezinfekce` · `/plasty-kuze-prahy` · `/cisteni-dveri` · `/sklo-a-zrcatka` · `/mezidverni-prostory` · `/cisteni-klimatizace` · `/palivova-nadrz` · `/cenik` · `/rezervace` · `/pro-firmy` · `/stk-a-registr` · `/darkove-poukazy` · `/o-nas` · `/kontakt` · `/ochrana-osobnich-udaju` · `/vseobecne-obchodni-podminky`
 
-## Nasazení
+## Integrace
 
-Vercel: importovat repozitář, framework „Other“, bez build příkazu, output directory `.`.
+- Rezervace: Reservio (iframe `cistevaute.reservio.com`)
+- Dárkové poukazy: Voucherino (widget `novasave-s-r-o / ciste-v-aute`)
+- Kontaktní formulář: FormSubmit → objednavka@cistevaute.cz (první odeslání vyžaduje jednorázové potvrzení e-mailu)
+- Google recenze: připraveno, čeká na API klíč (Places API)
+
+## Vývoj
+
+```
+node build.js        # vygeneruje dist/
+npx serve dist       # lokální náhled
+```
+
+Vercel: build command `node build.js`, output `dist` (nastaveno ve `vercel.json`).
