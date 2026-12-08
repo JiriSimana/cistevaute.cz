@@ -704,4 +704,36 @@ const urls = [
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, pr, f]) => `  <url><loc>${S.url}${p}</loc><lastmod>${TODAY}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /rezervace\n\nSitemap: ${S.url}/sitemap.xml\n`);
 
+// .htaccess – pro případ hostování na klasickém Apache hostingu (na Vercelu se ignoruje)
+write('.htaccess', `# Čistě v autě – čisté URL a přesměrování (Apache)
+Options -Indexes
+AddDefaultCharset UTF-8
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+# staré WordPress adresy
+RewriteRule ^sluzby-cenik/?$ /cenik [R=301,L]
+RewriteRule ^voucher/?$ /darkove-poukazy [R=301,L]
+RewriteRule ^sluzby/?$ /cisteni-interieru-aut [R=301,L]
+RewriteRule ^objednavka/?$ /rezervace [R=301,L]
+RewriteRule ^(feed|comments/feed|index\.php)/?$ / [R=301,L]
+# odstranit koncové lomítko
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+# čisté URL → .html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+ErrorDocument 404 /404.html
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
+`);
+
 console.log('Build OK →', OUT, '|', fs.readdirSync(OUT).filter(f => f.endsWith('.html')).length, 'stránek');
