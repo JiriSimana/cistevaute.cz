@@ -212,17 +212,18 @@ const reviewsBlock = () => `<section id="recenze" class="tight">
   <div class="wrap">
     <div class="section-head">
       <h2>Jak jsou naši zákazníci spokojeni</h2>
-      <p>Hodnocení z Google Firemního profilu Čistě v autě.</p>
+      <p>Hodnocení a recenze se načítají přímo z Google Firemního profilu Čistě v autě.</p>
     </div>
-    <div class="reviews" id="reviews">
+    <div class="reviews" id="reviews" data-src="/api/reviews.php">
       <div class="gscore">
-        <div class="num">★ Google</div>
-        <div class="stars">★★★★★</div>
-        <p style="color:var(--muted);margin:10px 0 0">Zde se zobrazí aktuální hodnocení a počet recenzí – napojíme po dodání API klíče.</p>
+        <div class="g-logo"><span class="g-mark" aria-hidden="true">G</span> Google</div>
+        <div class="num" id="revRating">–</div>
+        <div class="stars" id="revStars" aria-hidden="true">★★★★★</div>
+        <p class="g-count" id="revCount">Načítám hodnocení…</p>
+        <div class="g-acts"><a class="btn btn-primary btn-sm" id="revWrite" href="https://search.google.com/local/writereview?placeid=ChIJl6tg4aLvCkcRPzg_eqjWCYY" target="_blank" rel="noopener">Napsat recenzi</a><a class="btn btn-ghost btn-sm" id="revAll" href="https://search.google.com/local/reviews?placeid=ChIJl6tg4aLvCkcRPzg_eqjWCYY" target="_blank" rel="noopener">Všechny recenze</a></div>
       </div>
-      <div class="rev-slot">
-        <b>Recenze zákazníků z Google</b>
-        <span>Po propojení s Google Firemním profilem se tu zobrazí nejnovější recenze se jménem, hvězdičkami a datem. Do té doby: <a href="https://www.google.com/maps/search/%C4%8Cist%C4%9B+v+aut%C4%9B+Plze%C5%88" target="_blank" rel="noopener">přečíst recenze na Google</a>.</span>
+      <div class="rev-list" id="revList" aria-live="polite">
+        <div class="rev-card skeleton"></div><div class="rev-card skeleton"></div><div class="rev-card skeleton"></div>
       </div>
     </div>
   </div>
@@ -695,6 +696,7 @@ write('404.html', notFoundPage());
 fs.copyFileSync(path.join(__dirname, 'src/style.css'), path.join(OUT, 'style.css'));
 fs.copyFileSync(path.join(__dirname, 'src/app.js'), path.join(OUT, 'app.js'));
 fs.cpSync(path.join(__dirname, 'img'), path.join(OUT, 'img'), { recursive: true });
+fs.cpSync(path.join(__dirname, 'src/api'), path.join(OUT, 'api'), { recursive: true, filter: p => !p.includes('/cache') });
 
 // sitemap + robots
 const urls = [

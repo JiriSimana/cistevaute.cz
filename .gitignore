@@ -2,3 +2,5 @@
 .vercel
 node_modules
 dist
+src/api/config.php
+src/api/cache/

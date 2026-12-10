@@ -70,6 +70,40 @@
     btn.disabled = false; btn.innerHTML = '<svg><use href="#i-mail"/></svg>Odeslat zprávu';
   });
 
+  /* ---------- GOOGLE RECENZE ---------- */
+  const rv = document.getElementById('reviews');
+  if (rv) (async () => {
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const list = document.getElementById('revList');
+    const fail = () => { document.getElementById('revCount').textContent = 'Hodnocení najdete na našem profilu Google.'; list.innerHTML = ''; };
+    try {
+      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
+      const res = await fetch(rv.dataset.src, { signal: ctrl.signal }); clearTimeout(t);
+      if (!res.ok) throw new Error(res.status);
+      const d = await res.json();
+      if (!d || !d.rating) throw new Error('empty');
+      document.getElementById('revRating').textContent = String(d.rating).replace('.', ',');
+      const full = Math.round(d.rating);
+      document.getElementById('revStars').textContent = '★★★★★'.slice(0, full) + '☆☆☆☆☆'.slice(0, 5 - full);
+      const n = d.count; document.getElementById('revCount').textContent = `${n} ${n === 1 ? 'recenze' : n < 5 ? 'recenze' : 'recenzí'} na Google`;
+      if (d.writeUrl) document.getElementById('revWrite').href = d.writeUrl;
+      if (d.reviewsUrl) document.getElementById('revAll').href = d.reviewsUrl;
+      const items = (d.reviews || []).slice(0, 6);
+      if (!items.length) { list.innerHTML = ''; return; }
+      list.innerHTML = items.map(r => {
+        const initials = esc((r.author || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase());
+        const photo = r.photo && r.photo.startsWith('https://') ? `<img src="${esc(r.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'rev-ini',textContent:'${initials}'}))">` : `<span class="rev-ini">${initials}</span>`;
+        const long = r.text.length > 260;
+        return `<article class="rev-card">
+          <div class="rev-head">${photo}<div><b>${esc(r.author)}</b><small>${esc(r.when)} · Google</small></div><span class="rev-stars" aria-label="${r.rating} z 5">${'★'.repeat(r.rating)}</span></div>
+          <p class="rev-text${long ? ' clamp' : ''}">${esc(r.text)}</p>
+          ${long ? '<button type="button" class="rev-more">Celá recenze</button>' : ''}
+        </article>`;
+      }).join('');
+      list.addEventListener('click', e => { const b = e.target.closest('.rev-more'); if (!b) return; b.previousElementSibling.classList.remove('clamp'); b.remove(); });
+    } catch (e) { fail(); }
+  })();
+
   /* ---------- ZVÝRAZNĚNÍ AKTIVNÍ POLOŽKY V MENU (podstránky služeb) ---------- */
   const p = location.pathname;
   document.querySelectorAll('nav.main a').forEach(a => { if (a.getAttribute('href') === p) a.classList.add('active'); });

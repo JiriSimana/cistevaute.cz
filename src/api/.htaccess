@@ -1,0 +1,5 @@
+# Klíč a cache nejsou přístupné z webu
+<FilesMatch "^(config\.php|config\.sample\.php)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/api/cache/

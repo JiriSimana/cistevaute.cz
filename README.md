@@ -19,7 +19,7 @@ Statický web pro cistevaute.cz (návrh Ascendio). Bez frameworku: HTML se gener
 - Rezervace: Reservio (iframe `cistevaute.reservio.com`)
 - Dárkové poukazy: Voucherino (widget `novasave-s-r-o / ciste-v-aute`)
 - Kontaktní formulář: FormSubmit → objednavka@cistevaute.cz (první odeslání vyžaduje jednorázové potvrzení e-mailu)
-- Google recenze: připraveno, čeká na API klíč (Places API)
+- Google recenze: `api/reviews.php` (Places API New, cache 24 h). Klíč je v `src/api/config.php` (mimo git, vzor `config.sample.php`); při nasazení nahrát `dist/api/` včetně `config.php` a zajistit zapisovatelnou složku `api/cache/`
 
 ## Vývoj
 
