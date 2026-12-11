@@ -54,8 +54,11 @@ function head(p, extra = '') {
 <meta property="og:image" content="${S.url}/${p.ogImage || 'img/hero-para.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#DC0000">
-<link rel="icon" href="/img/icon.png">
-<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,900&display=swap" rel="stylesheet">
@@ -705,6 +708,8 @@ const urls = [
   [u('firmy'), '0.7', 'monthly'], [u('stk'), '0.7', 'monthly'], [u('poukazy'), '0.7', 'monthly'], [u('onas'), '0.5', 'yearly'], [u('kontakt'), '0.8', 'yearly'], [u('gdpr'), '0.2', 'yearly'], [u('vop'), '0.2', 'yearly']
 ];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, pr, f]) => `  <url><loc>${S.url}${p}</loc><lastmod>${TODAY}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`);
+write('site.webmanifest', JSON.stringify({ name: 'Čistě v autě', short_name: 'Čistě v autě', start_url: '/', display: 'browser', background_color: '#ffffff', theme_color: '#DC0000', icons: [{ src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
+fs.copyFileSync(path.join(__dirname, 'img/favicon.ico'), path.join(OUT, 'favicon.ico'));
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /rezervace\nDisallow: /api/\n\n# AI asistenti a vyhledavace mohou web cist\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: ${S.url}/sitemap.xml\n`);
 write('llms.txt', `# Čistě v autě – čištění interiérů aut v Plzni
 
