@@ -40,12 +40,12 @@
       "short": "Jednička",
       "tag": "Základní čištění",
       "title": "Program Jednička – základní čištění interiéru auta | Čistě v autě Plzeň",
-      "description": "Základní čištění interiéru auta v Plzni za 60 minut: vysátí, koberečky, skla, plasty a kůže, provonění. Sedan 957 Kč, SUV/MPV a dodávka 1 197 Kč.",
+      "description": "Základní čištění interiéru auta v Plzni za 60 minut: vysátí, koberečky, skla, plasty a kůže, provonění. Sedan 957 Kč, SUV/MPV 997 Kč, dodávka 1 197 Kč.",
       "img": "img/program-jednicka.jpg",
       "time": 60,
       "price": {
         "sedan": 957,
-        "suv": 1197,
+        "suv": 997,
         "van": 1197
       },
       "desc": "Základní čištění interiéru pro běžně znečištěná auta. Ideální jako pravidelná péče jednou za pár měsíců.",
@@ -72,12 +72,12 @@
       "tag": "Hloubkové čištění",
       "featured": true,
       "title": "Program Dvojka – hloubkové čištění interiéru auta | Čistě v autě Plzeň",
-      "description": "Hloubkové čištění interiéru auta v Plzni: tepování sedaček, všechna skla, dveře, plasty a kůže, provonění. Sedan 2 857 Kč, SUV/MPV a dodávka 3 177 Kč.",
+      "description": "Hloubkové čištění interiéru auta v Plzni: tepování sedaček, všechna skla, dveře, plasty a kůže, provonění. Sedan 2 857 Kč, SUV/MPV 2 977 Kč, dodávka 3 177 Kč.",
       "img": "img/program-dvojka.jpg",
       "time": 180,
       "price": {
         "sedan": 2857,
-        "suv": 3177,
+        "suv": 2977,
         "van": 3177
       },
       "desc": "Hloubkové čištění silně znečištěného interiéru. Doporučeno po delším provozu, se zvířaty, dětmi, před prodejem nebo po práci v náročném prostředí.",
@@ -108,7 +108,7 @@
       "time": 60,
       "price": {
         "sedan": 957,
-        "suv": 1197,
+        "suv": 997,
         "van": 1197
       },
       "title": "Tepování interiéru auta v Plzni – sedačky, koberečky, pásy | Čistě v autě",
@@ -130,7 +130,7 @@
       "time": 60,
       "price": {
         "sedan": 957,
-        "suv": 1197,
+        "suv": 997,
         "van": 1197
       },
       "title": "Čištění silně znečištěného interiéru auta | Čistě v autě Plzeň",
@@ -151,7 +151,7 @@
       "time": 30,
       "price": {
         "sedan": 317,
-        "suv": 477,
+        "suv": 327,
         "van": 477
       },
       "title": "Ozónová dezinfekce auta – odstranění zápachu a alergenů | Čistě v autě Plzeň",
@@ -172,7 +172,7 @@
       "time": 60,
       "price": {
         "sedan": 957,
-        "suv": 1197,
+        "suv": 997,
         "van": 1197
       },
       "title": "Ošetření plastů, kůže a prahů v autě | Čistě v autě Plzeň",
@@ -194,7 +194,7 @@
       "time": 30,
       "price": {
         "sedan": 547,
-        "suv": 717,
+        "suv": 567,
         "van": 717
       },
       "title": "Detailní čištění dveří auta zevnitř | Čistě v autě Plzeň",
@@ -215,7 +215,7 @@
       "time": 30,
       "price": {
         "sedan": 737,
-        "suv": 917,
+        "suv": 769,
         "van": 917
       },
       "title": "Mytí a leštění skel a zrcátek auta | Čistě v autě Plzeň",
@@ -236,7 +236,7 @@
       "time": 30,
       "price": {
         "sedan": 737,
-        "suv": 917,
+        "suv": 769,
         "van": 917
       },
       "title": "Parní čištění mezidveřních prostorů a těsnění | Čistě v autě Plzeň",
@@ -257,7 +257,7 @@
       "time": 45,
       "price": {
         "sedan": 547,
-        "suv": 717,
+        "suv": 567,
         "van": 717
       },
       "title": "Čištění klimatizace auta ozónem | Čistě v autě Plzeň",
@@ -278,7 +278,7 @@
       "time": 15,
       "price": {
         "sedan": 357,
-        "suv": 507,
+        "suv": 357,
         "van": 507
       },
       "title": "Parní čištění hrdla palivové nádrže | Čistě v autě Plzeň",

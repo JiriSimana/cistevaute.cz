@@ -18,7 +18,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const PAGES = {
   home: { path: '/', title: 'Čistě v autě – profesionální čištění interiérů automobilů v Plzni', description: 'Ruční čištění a mokré tepování interiérů aut v Plzni. Programy Jednička a Dvojka, ozónová dezinfekce, impregnace kůže a plastů. Rezervujte online nebo na 774 446 477.' },
   sluzby: { path: '/cisteni-interieru-aut', title: 'Čištění interiéru aut v Plzni – služby a programy | Čistě v autě', description: 'Přehled všech programů čištění interiéru aut: Jednička, Dvojka a devět doplňkových programů – tepování, ozón, plasty a kůže, dveře, skla, klimatizace.', nav: 'Služby' },
-  cenik: { path: '/cenik', title: 'Ceník čištění interiéru aut Plzeň – sedan, SUV/MPV, dodávka | Čistě v autě', description: 'Kompletní ceník čištění interiérů aut v Plzni pro sedan, SUV/MPV a dodávky. Program Jednička od 957 Kč, Dvojka od 2 857 Kč, doplňkové programy od 317 Kč.', nav: 'Ceník' },
+  cenik: { path: '/cenik', title: 'Ceník čištění interiéru aut Plzeň – sedan, SUV/MPV, dodávka | Čistě v autě', description: 'Kompletní ceník čištění interiérů aut v Plzni pro sedan, SUV/MPV a dodávky. Program Jednička 957 / 997 / 1 197 Kč, Dvojka od 2 857 Kč, doplňkové programy od 317 Kč.', nav: 'Ceník' },
   rezervace: { path: '/rezervace', title: 'Online rezervace termínu | Čistě v autě Plzeň', description: 'Rezervujte si čištění interiéru auta online – volné termíny v reálném čase, potvrzení okamžitě. Čistě v autě, Plzeň-Slovany.' },
   stk: { path: '/stk-a-registr', title: 'STK a úkony v registru vozidel – zařídíme za vás | Čistě v autě Plzeň', description: 'Zprostředkování STK, evidenční kontroly a převodu vozidla v Plzni. Doklady vyřídíme za vás, auto vrátíme vyčištěné.', nav: 'STK a registr' },
   poukazy: { path: '/darkove-poukazy', title: 'Dárkový poukaz na čištění interiéru auta | Čistě v autě Plzeň', description: 'Darujte čisté auto. Dárkový poukaz na program Jednička, Dvojka nebo doplňkový program – koupíte online, přijde e-mailem ihned.', nav: 'Dárkový poukaz' },
@@ -236,10 +236,11 @@ function homePage() {
     description: PAGES.home.description, priceRange: '317–3177 Kč',
     address: { '@type': 'PostalAddress', streetAddress: S.street, addressLocality: 'Plzeň', postalCode: '326 00', addressCountry: 'CZ' },
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '07:30', closes: '16:00' }],
-    sameAs: ['https://www.facebook.com/cistevauteplzen/', 'https://www.instagram.com/cistevaute.cz/'],
+    sameAs: ['https://www.facebook.com/cistevauteplzen/', 'https://www.instagram.com/cistevaute.cz/', 'https://maps.google.com/?cid=9658486894966552639'],
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Programy čištění interiéru', itemListElement: ALL.map(x => ({ '@type': 'Offer', url: S.url + su(x), itemOffered: { '@type': 'Service', name: fullName(x) }, price: x.price.sedan, priceCurrency: 'CZK' })) }
   };
-  return head(PAGES.home, `<script type="application/ld+json">${JSON.stringify(ld)}</script>`) + header('home') + `
+  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: D.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+  return head(PAGES.home, `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n<script type="application/ld+json">${JSON.stringify(faqLd)}</script>`) + header('home') + `
 <section class="hero">
   <div class="wrap">
     <div>
@@ -446,7 +447,7 @@ function cenikPage() {
 ${pageHead('Ceník čištění interiérů aut', 'Ceny jsou konečné včetně DPH. Platí zvlášť pro sedan (osobní auto), SUV/MPV a dodávky. Každý doplňkový program lze objednat i samostatně.')}
 <section><div class="wrap">
   ${priceTable()}
-  <p style="margin-top:18px;color:var(--muted);font-size:.95rem">Dodávky mají stejné ceny i časy jako SUV/MPV. Vyzvednutí a přistavení vozu účtujeme podle vzdálenosti – cenu domluvíme předem po telefonu. Speciální požadavky prosím konzultujte před objednáním. Firemní zákazníci a autobazary: <a href="${u('firmy')}">individuální programy a ceny</a>.</p>
+  <p style="margin-top:18px;color:var(--muted);font-size:.95rem">Dodávky mají stejné časy čištění jako SUV/MPV, cena odpovídá většímu rozsahu interiéru. Vyzvednutí a přistavení vozu účtujeme podle vzdálenosti – cenu domluvíme předem po telefonu. Speciální požadavky prosím konzultujte před objednáním. Firemní zákazníci a autobazary: <a href="${u('firmy')}">individuální programy a ceny</a>.</p>
 </div></section>
 ${bandReserve('Nevíte, který program vybrat?', 'Zavolejte nám – poradíme podle stavu auta. Nebo rovnou rezervujte termín online.')}
 ` + footer();
@@ -704,7 +705,31 @@ const urls = [
   [u('firmy'), '0.7', 'monthly'], [u('stk'), '0.7', 'monthly'], [u('poukazy'), '0.7', 'monthly'], [u('onas'), '0.5', 'yearly'], [u('kontakt'), '0.8', 'yearly'], [u('gdpr'), '0.2', 'yearly'], [u('vop'), '0.2', 'yearly']
 ];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, pr, f]) => `  <url><loc>${S.url}${p}</loc><lastmod>${TODAY}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`);
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /rezervace\n\nSitemap: ${S.url}/sitemap.xml\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /rezervace\nDisallow: /api/\n\n# AI asistenti a vyhledavace mohou web cist\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: ${S.url}/sitemap.xml\n`);
+write('llms.txt', `# Čistě v autě – čištění interiérů aut v Plzni
+
+> Ruční čištění a mokré tepování interiérů vozidel, dezinfekce ozónem, ošetření a impregnace kůže i plastů. Provozovna Plzeň-Slovany, ${S.street}. Objednávky ${S.phone}, ${S.email}. Online rezervace: ${S.url}${u('rezervace')}. Provozovatel ${S.operator}, IČ ${S.ico}.
+
+## Otevírací doba
+- Pondělí–pátek 7:30–16:00; večer Po–Pá a sobota po předchozí domluvě; neděle zavřeno.
+
+## Programy a ceny (sedan / SUV-MPV / dodávka, včetně DPH)
+${ALL.map(x => `- ${fullName(x)} – ${fmt(x.price.sedan)} / ${fmt(x.price.suv)} / ${fmt(x.price.van)}, ${fmtTime(x.time)}. ${x.desc} Zahrnuje: ${x.includes.join(', ')}. ${S.url}${su(x)}`).join('\n')}
+
+## Další služby
+- Zprostředkování STK, evidenční kontroly a převodu vozidla: ${S.url}${u('stk')}
+- Dárkové poukazy (online přes Voucherino): ${S.url}${u('poukazy')}
+- Firemní vozy, flotily, autobazary (Čistě v autě Business): ${S.url}${u('firmy')}
+- Vyzvednutí a přistavení vozu po domluvě, platba hotově, kartou i CCS kartou.
+
+## Časté dotazy
+${D.faq.map(([q, a]) => `- ${q} ${a}`).join('\n')}
+
+## Stránky
+- Ceník: ${S.url}${u('cenik')}
+- Služby: ${S.url}${u('sluzby')}
+- Kontakt: ${S.url}${u('kontakt')}
+`);
 
 // .htaccess – pro případ hostování na klasickém Apache hostingu (na Vercelu se ignoruje)
 write('.htaccess', `# Čistě v autě – čisté URL a přesměrování (Apache)
